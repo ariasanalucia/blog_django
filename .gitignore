@@ -1,0 +1,18 @@
+#entorno virtual
+venv/
+
+# arch de python
+__pycache__/
+*.pyc
+
+# bd
+db.sqlite3
+
+#imags cargadas
+media/
+
+#variables de entorno
+.env
+
+# config. de vscode
+.vscode/
