@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>** eliminar publicacinn</title>
+</head>
+<body>
+
+    <h1>-- eliminar publicacion --</h1>
+
+    <p>confirme emliminacion "{{ post.titulo }}"?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">confirmar eliminacion</button>
+    </form>
+
+    <a href="{% url 'detalle_post' post.id %}">** cancelar</a>
+
+</body>
+</html>

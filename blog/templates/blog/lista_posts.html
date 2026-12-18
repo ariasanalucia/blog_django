@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>- mi blog -</title>
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+</head>
+<body>
+
+    <h1>ESTE ES MI BLOG</h1>
+
+    {% if user.is_authenticated %}
+
+    <p>Bienvenido/a: {{ user.username }}</p>
+    <a href="{% url 'perfil' %}">-- MI PERFIL --</a>
+
+    <a href="{% url 'crear_post' %}">-- NUEVA PUBLICACION --</a>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">CERRAR SESION</button>
+    </form>
+
+    {% else %} <a href="{% url 'registro' %}">-- REGISTRARSE --</a>
+               <a href="{% url 'login' %}">-- INICIAR SESION --</a>
+    {% endif %}
+    {% for post in posts %}
+
+        <h2>
+         <a href="{% url 'detalle_post' post.id %}">{{ post.titulo }}</a>
+        </h2>
+        <p>{{ post.contenido }}</p>
+        <p>Autor: {{ post.autor }}</p>
+        <p>Fecha: {{ post.fecha_creacion }}</p>
+
+        {% if post.imagen %}
+            <img src="{{ post.imagen.url }}" width="300" alt="Imagen del post">
+        {% endif %}
+
+        <hr>
+
+    {% empty %}
+        <p>NO HAY PUBLICACIONES DISPONIBLES</p>
+    {% endfor %}
+
+</body>
+</html>

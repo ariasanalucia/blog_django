@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>nueva publicacion</title>
+</head>
+<body>
+
+    <h1>crear la public</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Publicar</button>
+    </form>
+
+    <a href="{% url 'lista_posts' %}">Cancelar</a>
+
+</body>
+</html>

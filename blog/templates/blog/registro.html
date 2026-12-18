@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>registro de usuario</title>
+</head>
+<body>
+
+    <h1>registro de usuario</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">registrarme</button>
+    </form>
+
+    <a href="{% url 'lista_posts' %}">-- volver al inicio --</a>
+
+</body>
+</html>
